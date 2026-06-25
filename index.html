@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+.card{
+    width:90%;
+    max-width:700px;
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:20px;
+}
+
+.question{
+    font-size:28px;
+    font-weight:600;
+    min-height:80px;
+    color:#333;
+}
+
+.sub{
+    color:#777;
+    margin-top:10px;
+    min-height:40px;
+}
+
+.buttons{
+    position:relative;
+    width:400px;
+    height:180px;
+    margin:30px auto;
+}
+
+button{
+    border:none;
+    border-radius:50px;
+    padding:14px 30px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+#yesBtn{
+    position:absolute;
+    left:50px;
+    top:60px;
+    background:#4CAF50;
+    color:white;
+}
+
+#noBtn{
+    position:absolute;
+    right:50px;
+    top:60px;
+    background:#ff4d6d;
+    color:white;
+}
+
+.optionBtn{
+    margin:10px;
+    background:#ff4d6d;
+    color:white;
+}
+
+.nextBtn{
+    margin-top:25px;
+    background:#ff4d6d;
+    color:white;
+}
+
+.teddy{
+    font-size:100px;
+}
+
+.hidden{
+    display:none;
+}
+
+.fade{
+    animation:fade .5s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<div class="card fade" id="card">
+
+    <h1>❤️ One Tiny Question ❤️</h1>
+
+    <div id="content">
+
+        <div class="question" id="question">
+            Do you love me? ❤️
+        </div>
+
+        <div class="sub" id="sub">
+            Choose wisely...
+        </div>
+
+        <div class="buttons" id="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+"Do you love me? ❤️",
+"Are you sure? 🤨",
+"Still trying? 😂",
+"Bro give up.",
+"How many times are we doing this?",
+"Your determination is concerning.",
+"Do you have nothing better to do? 😭",
+"At this point you're just chasing me.",
+"Why are you working harder here than on your goals?",
+"You could've learned a new skill by now.",
+"Just click No, I won't judge.",
+"Okay maybe I'll judge a little.",
+"You're getting warmer...",
+"Last chance 👀",
+"Fine. Have it your way."
+];
+
+let step = 0;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+const sub = document.getElementById("sub");
+
+yesBtn.addEventListener("mouseenter", () => {
+
+    const container = document.getElementById("buttons");
+
+    if(step < questions.length){
+
+        question.innerText = questions[step];
+
+        const maxX = container.clientWidth - yesBtn.offsetWidth;
+        const maxY = container.clientHeight - yesBtn.offsetHeight;
+
+        yesBtn.style.left = Math.random()*maxX + "px";
+        yesBtn.style.top = Math.random()*maxY + "px";
+
+        step++;
+    }
+
+    if(step >= questions.length){
+        yesBtn.style.left = noBtn.offsetLeft + "px";
+        yesBtn.style.top = noBtn.offsetTop + "px";
+        yesBtn.style.zIndex = "-1";
+    }
+});
+
+noBtn.addEventListener("click", teddyPage);
+
+function teddyPage(){
+
+document.getElementById("content").innerHTML = `
+
+<div class="teddy">🧸💕🧸</div>
+
+<h1>Even if you don't love me...</h1>
+
+<div class="question">
+I do.<br><br>
+Always.<br>
+Forever. ❤️
+</div>
+
+<button class="nextBtn" onclick="funnyPage1()">
+Continue ➜
+</button>
+
+`;
+}
+
+function funnyPage1(){
+
+document.getElementById("content").innerHTML = `
+<h1>😂 Question 1</h1>
+
+<div class="question">
+Who's funnier?
+</div>
+
+<button class="optionBtn" onclick="funnyPage2()">
+Avani
+</button>
+
+<button class="optionBtn" onclick="funnyPage2()">
+Avani
+</button>
+`;
+}
+
+function funnyPage2(){
+
+document.getElementById("content").innerHTML = `
+<h1>✨ Question 2</h1>
+
+<div class="question">
+Who's prettier?
+</div>
+
+<button class="optionBtn" onclick="funnyPage3()">
+Avani
+</button>
+
+<button class="optionBtn" onclick="funnyPage3()">
+Definitely Avani
+</button>
+`;
+}
+
+function funnyPage3(){
+
+document.getElementById("content").innerHTML = `
+<h1>🎭 Question 3</h1>
+
+<div class="question">
+Who's more dramatic?
+</div>
+
+<button class="optionBtn" onclick="funnyPage4()">
+Avani
+</button>
+
+<button class="optionBtn" onclick="funnyPage4()">
+Avani but cute
+</button>
+`;
+}
+
+function funnyPage4(){
+
+document.getElementById("content").innerHTML = `
+<h1>😏 Question 4</h1>
+
+<div class="question">
+Who's sexier?
+</div>
+
+<button class="optionBtn" id="girlfriendBtn">
+Your Girlfriend
+</button>
+
+<button class="optionBtn" onclick="funnyPage5()">
+Avani
+</button>
+`;
+
+const btn = document.getElementById("girlfriendBtn");
+
+btn.addEventListener("mouseenter",()=>{
+
+btn.innerText = "🚨 Wrong answer detected 🚨";
+
+btn.style.position="relative";
+btn.style.left=(Math.random()*250-125)+"px";
+
+});
+}
+
+function funnyPage5(){
+
+document.getElementById("content").innerHTML = `
+<h1>❤️ Final Question</h1>
+
+<div class="question">
+Who's your favourite person?
+</div>
+
+<button class="optionBtn" onclick="finalPage()">
+Avani
+</button>
+
+<button class="optionBtn" onclick="finalPage()">
+Avani
+</button>
+`;
+}
+
+function finalPage(){
+
+document.getElementById("content").innerHTML = `
+
+<div style="font-size:120px;">🧸🎉🧸</div>
+
+<h1>Congratulations! 🎉</h1>
+
+<div class="question" style="font-size:24px;">
+
+After extensive research...<br><br>
+
+Multiple tests ✅<br>
+Several failed attempts ✅<br>
+One accidental rejection ✅<br><br>
+
+We have concluded that:<br><br>
+
+❤️ YOU SECRETLY ADORE AVANI ❤️
+
+</div>
+
+<div class="sub">
+(This report is legally binding and cannot be appealed.) 😌
+</div>
+
+`;
+}
+
+</script>
+
+</body>
+</html>
